@@ -1,0 +1,272 @@
+% Example master resume: Arnab Majumder's real master resume, with private details blocked out.
+% \redact{...} draws a black bar over fake placeholder text, so nothing real sits in the PDF's text layer.
+% Replace this file with your own: every claim must trace to an entry in facts.md.
+% Start an application with:  make new NAME=<company>
+
+
+\documentclass[letterpaper,11pt]{article}
+\input{preamble}
+
+\begin{document}
+
+\resumeheader{Arnab Majumder}{%
+  Toronto, ON \textbar\ \redact{you@example.com} \textbar\ \redact{yourname.github.io}\\
+  \redact{linkedin.com/in/your-name} \textbar\ \redact{instagram.com/your-handle}%
+}
+
+\section{Education}
+
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {University of Toronto}{Expected Apr 2028}
+    {BASc in Engineering Science, Major in Robotics Engineering}
+    {Toronto, ON}
+
+\resumeSubHeadingListEnd
+
+\section{Experience}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+  {Controls \& Embedded Systems Engineer (Full-Time)}{Mar 2025 -- Nov 2026}
+  {\redact{Company Name}}{Toronto, ON}
+
+\resumeGroup{\redact{Product A and Product B} trailer brake controllers (sold by \redact{Partner Co})}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Wrote the \textbf{100 Hz control loop} of a safety-critical trailer brake controller in MISRA C, later migrated to Rust, now in a \textbf{customer beta in 4 countries}.
+  }
+
+  \resumeItem{
+    Moved the loop from async tasks to a deterministic \textbf{FreeRTOS} task with safety-gated outputs and non-blocking BLE commands: about 3 ms typical and \textbf{9~ms worst case} per 10~ms cycle.
+  }
+
+  \resumeItem{
+    Designed a patent-pending \textbf{trailer sway controller} with \textbf{45\% more damping} than the top competitor's product (\(\zeta\)~0.80 vs 0.55) in ISO 9815-style steering-impulse tests at 70--140 km/h.
+  }
+
+  \resumeItem{
+    Built the \textbf{sway detector} at \textbf{100\% recall and 98\% precision} over 100+ events: oscillation, energy and frequency checks must agree, and a hysteresis latch engages after 80 ms of sway.
+  }
+
+  \resumeItem{
+    \textbf{Root-caused} a runaway to 100\% braking as self-excitation (the trailer's braking feeding back into the IMU signal the controller reads) and designed compensation that held it stable from \textbf{150 km/h to a full stop}.
+  }
+
+  \resumeItem{
+    Wrote the \textbf{vehicle interface} that reads any tow vehicle's lamp circuits through the 7/12-pin plug, telling braking from hazards and turn signals, including PWM-regulated truck lights.
+  }
+
+  \resumeItem{
+    Wrote the state estimation in embedded Rust: an \textbf{Extended Kalman Filter (EKF)} with TRIAD calibration for IMUs mounted at any angle, and a position EKF on a from-scratch GPS parser for fleet tracking.
+  }
+
+  \resumeItem{
+    Built a stacked \textbf{XGBoost + PyTorch} mass estimator (\textbf{2.3\% MAPE}) that sets the brake gain automatically from signal-processed vehicle sensor data.
+  }
+
+  \resumeItem{
+    \textbf{Brought up the BMI270 IMU} with a custom SPI driver in embedded Rust, debugging the sensor's startup failures on the bench.
+  }
+
+\resumeItemListEnd
+
+\resumeGroup{Simulation and testing}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Built a dual-track multibody \textbf{car-trailer simulation} in C++ and Rust, validated against 8,000 km of IMU data (\textbf{R\textsuperscript{2}~=~0.93}), that runs the shipped sway controller software-in-the-loop.
+  }
+
+  \resumeItem{
+    Prototyped a nonlinear \textbf{Model Predictive Controller (MPC)} for sway braking that settles \textbf{2.2$\times$~faster} than the shipped controller in simulated double lane changes.
+  }
+
+  \resumeItem{
+    Wrote \textbf{170+ unit tests} (requirements-based, boundary-value, fault-injection) for the control loop and reran most hardware-testable ones on the team's \textbf{hardware-in-the-loop (HIL)} rig.
+  }
+
+  \resumeItem{
+    Planned and ran full-scale \textbf{vehicle testing} in Australia, tuning and verifying the controller across \textbf{8 configurations on 2 vehicles} and documenting the results.
+  }
+
+  \resumeItem{
+    Co-built a wireless 100 Hz \textbf{test telemetry system} with a teammate, used for \textbf{$\sim$500 hours}: a Rust ESP-NOW receiver, a Python FastAPI server logging to SQLite, and a live dashboard.
+  }
+
+\resumeItemListEnd
+
+\resumeGroup{Battery-powered BLE product (in development, not yet public)}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Designed the electronics end to end, now in a \textbf{\redact{NN-unit} customer beta}: electrical architecture, part selection, a chip-down \textbf{ESP32-C3} KiCad schematic and PCB (DFM, design for cost), and bring-up.
+  }
+
+  \resumeItem{
+    Wrote the firmware in C, later ported to Rust: a BLE GATT service, low-power IMU modes and software shutdown for \textbf{8--12 months} of battery life, and calibration stored in flash.
+  }
+
+  \resumeItem{
+    Wrote \textbf{fault-tolerant BLE over-the-air updates} in Rust (an 8 KB ring buffer, acks and nacks that recover lost packets, a CRC check of the image) and pushed releases via AWS.
+  }
+
+\resumeItemListEnd
+
+\resumeSubheading
+  {Systems Integration Engineer}{Sep 2023 -- Mar 2025}
+  {UofT Aerospace Team -- Unmanned Aircraft Systems}{Toronto, ON}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Engineered a 2-axis \textbf{antenna-tracking turret} that cut flyby link dropouts \textbf{8\texttimes{}} (4+ to 0.5 per hour) by aiming ahead of the drone on a path extrapolated from PX4 telemetry.
+  }
+
+  \resumeItem{
+    Wrote the turret's ESP32 firmware in C++ on micro-ROS: inverse kinematics and quaternion-based PID pointing with servo-encoder feedback, simulated in Gazebo before flight.
+  }
+
+  \resumeItem{
+    Developed the drone's \textbf{PX4--ROS integration} over MAVROS on its Jetson companion computer, including GPS/IMU localization, tested in PX4 simulation (Gazebo) and in flight.
+  }
+
+  \resumeItem{
+    Built a 4G video pipeline (Jetson, Raspberry Pi) that raised ground-station video from \textbf{4 to 24 FPS} in flight tests.
+  }
+
+\resumeItemListEnd
+
+\resumeSubheading
+  {ESROP Global Research Intern}{May 2024 -- Aug 2024}
+  {University of Toronto \& KMUTT -- IC2 Lab}{Bangkok, Thailand}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Developed an \textbf{adaptive EKF} for quaternion-based IMU pose estimation that scales the accelerometer noise covariance with acceleration, trusting the gyroscope more in hard maneuvers.
+  }
+
+  \resumeItem{
+    Benchmarked the filter against a standard EKF in MATLAB/Simulink and 3 maneuvering tests I designed: \textbf{32\% less drift} over 10 minutes of dead reckoning on a mobile robot.
+  }
+
+\resumeItemListEnd
+
+\resumeSubheading
+  {Team Captain, then Mentor}{Nov 2021 -- Jun 2025}
+  {FIRST Robotics Competition (FRC) -- FIRST Robotics Canada}{Toronto, ON}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Captained the team to its \textbf{first competition win in 8 years} and a 25-place provincial gain, then mentored new members in CAD and electrical design.
+  }
+
+  \resumeItem{
+    Designed and verified the robot's \textbf{control circuits} and electrical system, chose motors and gear reductions, and tuned position, velocity and acceleration-based PID on its motor controllers.
+  }
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Projects}
+
+\resumeSubHeadingListStart
+
+\resumeSubheading
+  {Thrust-Vector-Controlled Rocket}{Sep 2024 -- Present}
+  {3-Person Engineering Team}{Toronto, ON}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Designed the rocket body and \textbf{thrust-vectoring gimbal} in Onshape, and built a 3-DOF Simulink model of the rocket (Aerospace Blockset).
+  }
+
+  \resumeItem{
+    Developing the GNC stack in C++: an \textbf{Unscented Kalman Filter (UKF)} feeding a PID attitude controller that kept oscillations decaying in \textbf{bench hot-fire tests}.
+  }
+
+\resumeItemListEnd
+
+\resumeSubheading
+  {Deep-Learning Visual Odometry}{Jan 2025 -- Apr 2025}
+  {Applied Fundamentals of Deep Learning, 4-Person Team}{Toronto, ON}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Built the training pipeline from EuRoC MAV ROS bags in \textbf{PyTorch}: 20 Hz camera frames synced to 100 Hz motion-capture poses, cut into \textbf{12,000} training sequences.
+  }
+
+  \resumeItem{
+    Compared a vision transformer (TSFormer-VO) with a CNN-LSTM baseline (DeepVO): both drifted, but the CNN-LSTM tracked position more closely and the transformer predicted roll better.
+  }
+
+\resumeItemListEnd
+
+\resumeSubheading
+  {Pet-Detection Camera}{Nov 2024 -- Dec 2024}
+  {Personal Project}{Toronto, ON}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Built an always-on Raspberry Pi 4 camera on ROS that streams over GStreamer and Tailscale to a remote GPU.
+  }
+
+  \resumeItem{
+    Ran \textbf{YOLO object detection} on the stream to spot my cat \textbf{97\%} of the time and send an alert when it's in frame.
+  }
+
+\resumeItemListEnd
+
+\resumeSubheading
+  {Independent Content Creator}{Apr 2025 -- Present}
+  {\redact{Platform -- @handle}}{Toronto, ON}
+
+\resumeItemListStart
+
+  \resumeItem{
+    Grew a travel and student-life page to about \textbf{\redact{N organic views per month}} while working full-time.
+  }
+
+  \resumeItem{
+    Hear from \textbf{\redact{N students a week}} about what the content did for them.
+  }
+
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Technical Skills}
+
+\begin{itemize}[leftmargin=0.15in, label={}]
+  \small{
+    \item{
+      \textbf{Languages}{: Rust, C, C++, Python, MATLAB} \\
+
+      \textbf{Controls \& Estimation}{: Model Predictive Control (MPC), PID, EKF/UKF, sensor fusion, TRIAD calibration, vehicle dynamics, multibody simulation, linear systems analysis} \\
+
+      \textbf{Embedded}{: Embedded Rust, Embedded C, MISRA C, FreeRTOS, ESP-IDF, ESP32 (C3, C6), SPI, UART, I2C, CAN, BLE (GATT), ESP-NOW, OTA updates} \\
+
+      \textbf{Robotics \& Simulation}{: ROS, ROS~2, micro-ROS, PX4, MAVROS, Gazebo, Simulink, SIL and HIL testing, Jetson, Raspberry Pi} \\
+
+      \textbf{Hardware \& Tools}{: KiCad schematic and PCB, DFM, board bring-up, oscilloscope, multimeter, Onshape CAD, Git, Linux, CI/CD} \\
+
+      \textbf{Data \& ML}{: NumPy, Pandas, SciPy, XGBoost, PyTorch, SQLite, FastAPI} \\
+
+      \textbf{Relevant Coursework}{: Control Systems, Introduction to Robotics, Mathematics for Robotics, Dynamics, Embedded Systems, Electronics for Robotics}
+    }
+  }
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,6 @@
+[required]
+CAN
+Python
+firmware
+Zephyr
+Model Predictive Control | MPC

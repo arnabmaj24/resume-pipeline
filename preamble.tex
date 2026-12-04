@@ -1,0 +1,99 @@
+% Shared look and macros for every resume in this repo.
+% main.tex and every applications/<status>/<company>/resume.tex do \input{preamble}; the Makefile puts the repo root on
+% TEXINPUTS, so a style change here reaches all of them on the next build.
+%
+% Layout derived from Jake Gutierrez's resume template (MIT License, github.com/jakegut/resume).
+% Changes for ATS parsing: real Unicode text for every glyph, no hyphenation, contact details as visible text,
+% and the PDF title set from the candidate's name.
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+
+% Map every glyph to a real Unicode character, so "fi" extracts as two letters and not one ligature glyph.
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% No hyphenation: a parser that reads "con-" and "troller" as two words misses the keyword "controller".
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% Nothing in the page header or footer: some parsers drop those regions.
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section headings: plain words ("Experience", not "Where I've Worked") so a parser can map them.
+\titleformat{\section}
+  {\vspace{-4pt}\scshape\raggedright\large}
+  {}{0em}{}
+  [\color{black}\titlerule \vspace{-5pt}]
+
+% ---------- Macros ----------
+
+% \resumeheader{Full Name}{contact lines}
+% Sets the PDF title and author from the name, then prints the centred header.
+% Write every URL out as visible text: an ATS keeps the link text and drops where the link points.
+\newcommand{\resumeheader}[2]{%
+  \hypersetup{pdftitle={#1 - Resume}, pdfauthor={#1}}%
+  \begin{center}
+    {\Huge \scshape #1}\\ \vspace{1pt}
+    #2
+  \end{center}
+  \vspace{-5pt}%
+}
+
+% \redact{fake text}: a solid black bar for screenshots and public examples. Put fake placeholder text inside,
+% never the real value: the bar hides it on the page, but the PDF's text layer still holds whatever is underneath.
+\newcommand{\redact}[1]{{\setlength{\fboxsep}{0.5pt}\colorbox{black}{\textcolor{black}{#1}}}}
+
+% \unskip and the % line ends drop trailing spaces: without them, a bullet whose last line is exactly full wraps a
+% space onto an empty line.
+\newcommand{\resumeItem}[1]{%
+  \item\small{{#1\unskip\vspace{-2pt}}}%
+}
+
+% \resumeSubheading{Title or school}{Dates}{Organization or degree}{Location}
+% The dates sit in a tabular* on the same line as the title, which keeps them next to it in extracted text.
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-3pt}\item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small #3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-7pt}
+}
+
+% An italic label that groups bullets inside one long role (optional; used on longer master resumes).
+\newcommand{\resumeGroup}[1]{%
+  \par\vspace{6pt}\noindent{\small\textit{#1}}\par\vspace{-2pt}%
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\setlist[itemize]{
+  itemsep=4pt,
+  topsep=4pt,
+  parsep=1pt,
+  partopsep=1pt
+}

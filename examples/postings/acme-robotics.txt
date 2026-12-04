@@ -1,0 +1,30 @@
+Acme Robotics (fictional example posting)
+Embedded Software Intern, Summer 2027
+Pittsburgh, PA (on-site)
+
+About the team
+The Drive Systems team writes the firmware that runs every motor controller on our warehouse robots. You'll ship code that moves real hardware in your first month.
+
+What you'll do
+- Write and test embedded C and C++ firmware for motor controllers running FreeRTOS.
+- Bring up and debug peripherals over SPI, I2C and UART, and our CAN bus.
+- Build Python tools for test automation and hardware-in-the-loop (HIL) testing.
+- Debug hardware issues with an oscilloscope and logic analyzer alongside our electrical engineers.
+- Write clear design docs and take part in code reviews.
+
+Required qualifications
+- Pursuing a BS or MS in Electrical Engineering, Computer Engineering, Computer Science or similar.
+- Experience writing C or C++ for microcontrollers (STM32, ESP32, or similar).
+- Familiarity with a real-time operating system (RTOS) such as FreeRTOS or Zephyr.
+- Experience with at least one serial protocol: CAN, SPI, I2C or UART.
+- Python scripting.
+- Comfortable with Git and Linux.
+
+Preferred qualifications
+- Motor control experience (PID tuning, encoders).
+- ROS 2.
+- Kalman filtering or sensor fusion.
+- PCB design experience (KiCad or Altium).
+- Unit testing frameworks and continuous integration (CI).
+
+Pay: $38-45/hour. Acme Robotics is an equal opportunity employer.
